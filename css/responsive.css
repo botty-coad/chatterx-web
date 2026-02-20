@@ -1,0 +1,277 @@
+/* Responsive Design */
+
+/* Small phones (320px - 480px) */
+@media (max-width: 480px) {
+    :root {
+        font-size: 14px;
+    }
+
+    .app-container {
+        height: 100vh;
+        height: 100dvh; /* Dynamic viewport height */
+    }
+
+    header {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .header-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .logo {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .room-info {
+        gap: 2px;
+    }
+
+    .room-name {
+        font-size: 13px;
+    }
+
+    .online-status {
+        font-size: 11px;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+
+    #chat-scroll {
+        padding: 12px 8px;
+    }
+
+    .message-content {
+        padding: 8px 10px;
+    }
+
+    .message-text {
+        font-size: 13px;
+    }
+
+    .input-dock {
+        padding: 8px 12px;
+        gap: 6px;
+    }
+
+    .input-form {
+        gap: 6px;
+    }
+
+    textarea {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .action-btn,
+    .send-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .modal {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .modal-body {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .media-preview {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    }
+
+    .preview-item {
+        aspect-ratio: 1;
+    }
+}
+
+/* Tablets (480px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    :root {
+        font-size: 15px;
+    }
+
+    .message-bubble {
+        max-width: 75%;
+    }
+
+    .modal {
+        width: 90%;
+        max-width: 600px;
+    }
+
+    .media-preview {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+/* Medium screens (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .message-bubble {
+        max-width: 60%;
+    }
+
+    #chat-scroll {
+        padding: 20px 16px;
+    }
+}
+
+/* Large screens (1024px+) */
+@media (min-width: 1025px) {
+    .message-bubble {
+        max-width: 50%;
+    }
+
+    #chat-scroll {
+        padding: 24px 32px;
+    }
+
+    .input-dock {
+        padding: 16px 32px;
+    }
+
+    .modal {
+        width: 70%;
+        max-width: 700px;
+    }
+}
+
+/* Landscape mode */
+@media (orientation: landscape) and (max-height: 500px) {
+    header {
+        padding: 8px 12px;
+    }
+
+    .logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    #chat-scroll {
+        padding: 8px 12px;
+    }
+
+    .message-bubble {
+        max-width: 80%;
+    }
+
+    .input-dock {
+        padding: 8px 12px;
+    }
+
+    textarea {
+        max-height: 80px;
+        min-height: 36px;
+    }
+}
+
+/* Dark mode - already using dark theme by default */
+@media (prefers-color-scheme: dark) {
+    /* Already dark */
+}
+
+/* Light mode - if user prefers */
+@media (prefers-color-scheme: light) {
+    :root {
+        --dark-bg: #f8f9fa;
+        --card-bg: #ffffff;
+        --border-color: #e0e0e0;
+        --text-primary: #1a1a1a;
+        --text-secondary: #666666;
+    }
+
+    header {
+        background: linear-gradient(135deg, rgba(248, 249, 250, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .input-dock {
+        background: rgba(248, 249, 250, 0.95);
+    }
+
+    textarea {
+        background: rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+    }
+
+    input[type="text"],
+    input[type="email"] {
+        background: rgba(0, 0, 0, 0.05);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+    :root {
+        --primary: #0066ff;
+        --secondary: #6633ff;
+        --danger: #ff0000;
+        --success: #00cc00;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .message-content:hover {
+        transform: none;
+    }
+
+    .action-btn:hover,
+    .send-btn:hover,
+    .header-btn:hover {
+        transform: none;
+    }
+
+    .action-btn:active,
+    .send-btn:active,
+    .header-btn:active {
+        transform: scale(0.9);
+    }
+
+    button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+/* Print styles */
+@media print {
+    header,
+    .input-dock,
+    .action-btn,
+    .send-btn {
+        display: none;
+    }
+
+    #chat-scroll {
+        padding: 0;
+    }
+
+    .message-row {
+        break-inside: avoid;
+        margin-bottom: 1em;
+    }
+}
